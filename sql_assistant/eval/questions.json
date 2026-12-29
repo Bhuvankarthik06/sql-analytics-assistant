@@ -1,0 +1,212 @@
+[
+  {
+    "id": "q01",
+    "difficulty": "easy",
+    "question": "How many artists are in the database? Return the count.",
+    "reference_sql": "SELECT COUNT(*) FROM artist",
+    "ordered": false
+  },
+  {
+    "id": "q02",
+    "difficulty": "easy",
+    "question": "How many tracks are in the database? Return the count.",
+    "reference_sql": "SELECT COUNT(*) FROM track",
+    "ordered": false
+  },
+  {
+    "id": "q03",
+    "difficulty": "easy",
+    "question": "List all genre names.",
+    "reference_sql": "SELECT name FROM genre",
+    "ordered": false
+  },
+  {
+    "id": "q04",
+    "difficulty": "easy",
+    "question": "List all media type names.",
+    "reference_sql": "SELECT name FROM media_type",
+    "ordered": false
+  },
+  {
+    "id": "q05",
+    "difficulty": "easy",
+    "question": "How many customers live in Brazil? Return the count.",
+    "reference_sql": "SELECT COUNT(*) FROM customer WHERE country = 'Brazil'",
+    "ordered": false
+  },
+  {
+    "id": "q06",
+    "difficulty": "easy",
+    "question": "What are the first and last names of all employees whose title is 'Sales Support Agent'?",
+    "reference_sql": "SELECT first_name, last_name FROM employee WHERE title = 'Sales Support Agent'",
+    "ordered": false
+  },
+  {
+    "id": "q07",
+    "difficulty": "easy",
+    "question": "What are the top 2 highest invoice totals? Return invoice_id and total, ordered by total descending.",
+    "reference_sql": "SELECT invoice_id, total FROM invoice ORDER BY total DESC LIMIT 2",
+    "ordered": true
+  },
+  {
+    "id": "q08",
+    "difficulty": "easy",
+    "question": "What is the total revenue across all invoices?",
+    "reference_sql": "SELECT SUM(total) FROM invoice",
+    "ordered": false
+  },
+  {
+    "id": "q09",
+    "difficulty": "easy",
+    "question": "List the playlist_id and name of all playlists.",
+    "reference_sql": "SELECT playlist_id, name FROM playlist",
+    "ordered": false
+  },
+  {
+    "id": "q10",
+    "difficulty": "easy",
+    "question": "What are the 5 longest tracks by duration in milliseconds? Return track name and milliseconds, ordered longest first.",
+    "reference_sql": "SELECT name, milliseconds FROM track ORDER BY milliseconds DESC, track_id ASC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "q11",
+    "difficulty": "medium",
+    "question": "What are the top 5 billing countries by total invoice revenue? Return billing_country and total revenue, ordered highest first.",
+    "reference_sql": "SELECT billing_country, SUM(total) AS revenue FROM invoice GROUP BY billing_country ORDER BY revenue DESC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "q12",
+    "difficulty": "medium",
+    "question": "How many albums does each artist have? Return artist name and album count (limit to artists with at least 5 albums).",
+    "reference_sql": "SELECT ar.name, COUNT(al.album_id) FROM artist ar JOIN album al ON al.artist_id = ar.artist_id GROUP BY ar.artist_id, ar.name HAVING COUNT(al.album_id) >= 5",
+    "ordered": false
+  },
+  {
+    "id": "q13",
+    "difficulty": "medium",
+    "question": "How many tracks are in each genre? Return genre name and track count.",
+    "reference_sql": "SELECT g.name, COUNT(t.track_id) FROM genre g JOIN track t ON t.genre_id = g.genre_id GROUP BY g.genre_id, g.name",
+    "ordered": false
+  },
+  {
+    "id": "q14",
+    "difficulty": "medium",
+    "question": "How many tracks use each media type? Return media type name and track count.",
+    "reference_sql": "SELECT mt.name, COUNT(t.track_id) FROM media_type mt JOIN track t ON t.media_type_id = mt.media_type_id GROUP BY mt.media_type_id, mt.name",
+    "ordered": false
+  },
+  {
+    "id": "q15",
+    "difficulty": "medium",
+    "question": "Who are the top 3 customers by total invoice spending? Return first_name, last_name, and total spending, ordered highest first.",
+    "reference_sql": "SELECT c.first_name, c.last_name, SUM(i.total) AS spent FROM customer c JOIN invoice i ON i.customer_id = c.customer_id GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY spent DESC LIMIT 3",
+    "ordered": true
+  },
+  {
+    "id": "q16",
+    "difficulty": "medium",
+    "question": "How many customers does each support rep assist? Return employee first_name, last_name, and customer count.",
+    "reference_sql": "SELECT e.first_name, e.last_name, COUNT(c.customer_id) FROM employee e JOIN customer c ON c.support_rep_id = e.employee_id GROUP BY e.employee_id, e.first_name, e.last_name",
+    "ordered": false
+  },
+  {
+    "id": "q17",
+    "difficulty": "medium",
+    "question": "Which tracks generated strictly more than $2.00 in total revenue from invoice lines? Return track name and total revenue.",
+    "reference_sql": "SELECT t.name, SUM(il.unit_price * il.quantity) AS revenue FROM track t JOIN invoice_line il ON il.track_id = t.track_id GROUP BY t.track_id, t.name HAVING SUM(il.unit_price * il.quantity) > 2.0",
+    "ordered": false
+  },
+  {
+    "id": "q18",
+    "difficulty": "medium",
+    "question": "How many tracks are in each playlist, including empty playlists? Return playlist_id, playlist name, and track count.",
+    "reference_sql": "SELECT p.playlist_id, p.name, COUNT(pt.track_id) FROM playlist p LEFT JOIN playlist_track pt ON pt.playlist_id = p.playlist_id GROUP BY p.playlist_id, p.name",
+    "ordered": false
+  },
+  {
+    "id": "q19",
+    "difficulty": "medium",
+    "question": "List all album titles by the artist 'AC/DC'.",
+    "reference_sql": "SELECT al.title FROM album al JOIN artist ar ON ar.artist_id = al.artist_id WHERE ar.name = 'AC/DC'",
+    "ordered": false
+  },
+  {
+    "id": "q20",
+    "difficulty": "medium",
+    "question": "What is the total invoice revenue for each year? Return year as an integer and total revenue, ordered by year ascending.",
+    "reference_sql": "SELECT EXTRACT(YEAR FROM invoice_date)::INT AS yr, SUM(total) FROM invoice GROUP BY yr ORDER BY yr ASC",
+    "ordered": true
+  },
+  {
+    "id": "q21",
+    "difficulty": "multi_join",
+    "question": "What are the top 5 genres by total track sales revenue? Return genre name and revenue, ordered highest first.",
+    "reference_sql": "SELECT g.name, SUM(il.unit_price * il.quantity) AS revenue FROM genre g JOIN track t ON t.genre_id = g.genre_id JOIN invoice_line il ON il.track_id = t.track_id GROUP BY g.genre_id, g.name ORDER BY revenue DESC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "q22",
+    "difficulty": "multi_join",
+    "question": "Who are the top 5 artists by total track sales revenue? Return artist name and revenue, ordered highest first.",
+    "reference_sql": "SELECT ar.name, SUM(il.unit_price * il.quantity) AS revenue FROM artist ar JOIN album al ON al.artist_id = ar.artist_id JOIN track t ON t.album_id = al.album_id JOIN invoice_line il ON il.track_id = t.track_id GROUP BY ar.artist_id, ar.name ORDER BY revenue DESC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "q23",
+    "difficulty": "multi_join",
+    "question": "How much total invoice revenue did each sales support employee generate through their customers? Return employee first_name, last_name, and total revenue.",
+    "reference_sql": "SELECT e.first_name, e.last_name, SUM(i.total) FROM employee e JOIN customer c ON c.support_rep_id = e.employee_id JOIN invoice i ON i.customer_id = c.customer_id GROUP BY e.employee_id, e.first_name, e.last_name",
+    "ordered": false
+  },
+  {
+    "id": "q24",
+    "difficulty": "multi_join",
+    "question": "Which artists have tracks in the 'Jazz' genre? Return distinct artist names.",
+    "reference_sql": "SELECT DISTINCT ar.name FROM artist ar JOIN album al ON al.artist_id = ar.artist_id JOIN track t ON t.album_id = al.album_id JOIN genre g ON g.genre_id = t.genre_id WHERE g.name = 'Jazz'",
+    "ordered": false
+  },
+  {
+    "id": "q25",
+    "difficulty": "multi_join",
+    "question": "What are the top 3 albums by total revenue? Return album title and revenue, ordered highest first.",
+    "reference_sql": "SELECT al.title, SUM(il.unit_price * il.quantity) AS revenue FROM album al JOIN track t ON t.album_id = al.album_id JOIN invoice_line il ON il.track_id = t.track_id GROUP BY al.album_id, al.title ORDER BY revenue DESC LIMIT 3",
+    "ordered": true
+  },
+  {
+    "id": "q26",
+    "difficulty": "multi_join",
+    "question": "How many distinct tracks in the 'Rock' genre appear in the playlist named 'Grunge'?",
+    "reference_sql": "SELECT COUNT(DISTINCT t.track_id) FROM playlist p JOIN playlist_track pt ON pt.playlist_id = p.playlist_id JOIN track t ON t.track_id = pt.track_id JOIN genre g ON g.genre_id = t.genre_id WHERE p.name = 'Grunge' AND g.name = 'Rock'",
+    "ordered": false
+  },
+  {
+    "id": "q27",
+    "difficulty": "multi_join",
+    "question": "List the distinct genre names purchased by the customer whose email is 'ftremblay@gmail.com'.",
+    "reference_sql": "SELECT DISTINCT g.name FROM customer c JOIN invoice i ON i.customer_id = c.customer_id JOIN invoice_line il ON il.invoice_id = i.invoice_id JOIN track t ON t.track_id = il.track_id JOIN genre g ON g.genre_id = t.genre_id WHERE c.email = 'ftremblay@gmail.com'",
+    "ordered": false
+  },
+  {
+    "id": "q28",
+    "difficulty": "multi_join",
+    "question": "How many artists have never had any track purchased in an invoice line? Return the count.",
+    "reference_sql": "SELECT COUNT(*) FROM artist ar WHERE NOT EXISTS (SELECT 1 FROM album al JOIN track t ON t.album_id = al.album_id JOIN invoice_line il ON il.track_id = t.track_id WHERE al.artist_id = ar.artist_id)",
+    "ordered": false
+  },
+  {
+    "id": "q29",
+    "difficulty": "multi_join",
+    "question": "What are the 5 media types ordered by total track sales revenue from highest to lowest? Return media type name and revenue.",
+    "reference_sql": "SELECT mt.name, SUM(il.unit_price * il.quantity) AS revenue FROM media_type mt JOIN track t ON t.media_type_id = mt.media_type_id JOIN invoice_line il ON il.track_id = t.track_id GROUP BY mt.media_type_id, mt.name ORDER BY revenue DESC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "q30",
+    "difficulty": "multi_join",
+    "question": "Which customers bought tracks by the artist 'Queen'? Return distinct customer first_name and last_name.",
+    "reference_sql": "SELECT DISTINCT c.first_name, c.last_name FROM customer c JOIN invoice i ON i.customer_id = c.customer_id JOIN invoice_line il ON il.invoice_id = i.invoice_id JOIN track t ON t.track_id = il.track_id JOIN album al ON al.album_id = t.album_id JOIN artist ar ON ar.artist_id = al.artist_id WHERE ar.name = 'Queen'",
+    "ordered": false
+  }
+]

@@ -1,0 +1,1480 @@
+{
+  "questions": {
+    "q01": {
+      "id": "q01",
+      "difficulty": "easy",
+      "question": "How many artists are in the database? Return the count.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT count(*) FROM artist",
+          "tables_used": [
+            "artist"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT count(*) FROM artist",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q02": {
+      "id": "q02",
+      "difficulty": "easy",
+      "question": "How many tracks are in the database? Return the count.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT count(*) FROM track",
+          "tables_used": [
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT count(*) FROM track",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q03": {
+      "id": "q03",
+      "difficulty": "easy",
+      "question": "List all genre names.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT name FROM genre;",
+          "tables_used": [
+            "genre"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 25,
+          "actual_row_count": 25,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT name FROM genre;",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 25,
+          "actual_row_count": 25,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q04": {
+      "id": "q04",
+      "difficulty": "easy",
+      "question": "List all media type names.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT name FROM media_type",
+          "tables_used": [
+            "media_type"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT name FROM media_type",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q05": {
+      "id": "q05",
+      "difficulty": "easy",
+      "question": "How many customers live in Brazil? Return the count.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT count(*) FROM customer WHERE country = 'Brazil'",
+          "tables_used": [
+            "customer"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT count(*) FROM customer WHERE country = 'Brazil'",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q06": {
+      "id": "q06",
+      "difficulty": "easy",
+      "question": "What are the first and last names of all employees whose title is 'Sales Support Agent'?",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT first_name, last_name FROM employee WHERE title = 'Sales Support Agent'",
+          "tables_used": [
+            "customer",
+            "employee",
+            "invoice"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 3,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT first_name, last_name FROM employee WHERE title = 'Sales Support Agent'",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 3,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q07": {
+      "id": "q07",
+      "difficulty": "easy",
+      "question": "What are the top 2 highest invoice totals? Return invoice_id and total, ordered by total descending.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT invoice_id, total FROM invoice ORDER BY total DESC LIMIT 2;",
+          "tables_used": [
+            "invoice"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 2,
+          "actual_row_count": 2,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT invoice_id, total FROM invoice ORDER BY total DESC LIMIT 2",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 2,
+          "actual_row_count": 2,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q08": {
+      "id": "q08",
+      "difficulty": "easy",
+      "question": "What is the total revenue across all invoices?",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT SUM(total) FROM invoice;",
+          "tables_used": [
+            "invoice"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT SUM(total) FROM invoice;",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q09": {
+      "id": "q09",
+      "difficulty": "easy",
+      "question": "List the playlist_id and name of all playlists.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT playlist_id, name FROM playlist;",
+          "tables_used": [
+            "playlist"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 18,
+          "actual_row_count": 18,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT playlist_id, name FROM playlist",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 18,
+          "actual_row_count": 18,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q10": {
+      "id": "q10",
+      "difficulty": "easy",
+      "question": "What are the 5 longest tracks by duration in milliseconds? Return track name and milliseconds, ordered longest first.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT name, milliseconds FROM track ORDER BY milliseconds DESC LIMIT 5",
+          "tables_used": [
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT name, milliseconds FROM track ORDER BY milliseconds DESC LIMIT 5",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q11": {
+      "id": "q11",
+      "difficulty": "medium",
+      "question": "What are the top 5 billing countries by total invoice revenue? Return billing_country and total revenue, ordered highest first.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT billing_country, SUM(total) AS total_revenue\nFROM invoice\nGROUP BY billing_country\nORDER BY total_revenue DESC\nLIMIT 5;",
+          "tables_used": [
+            "invoice"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT billing_country, SUM(total) AS total_revenue\nFROM invoice\nGROUP BY billing_country\nORDER BY total_revenue DESC\nLIMIT 5;",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q12": {
+      "id": "q12",
+      "difficulty": "medium",
+      "question": "How many albums does each artist have? Return artist name and album count (limit to artists with at least 5 albums).",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT t1.name, COUNT(t2.album_id) FROM artist AS t1 JOIN album AS t2 ON t1.artist_id = t2.artist_id GROUP BY t1.artist_id, t1.name HAVING COUNT(t2.album_id) >= 5",
+          "tables_used": [
+            "album",
+            "artist"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 7,
+          "actual_row_count": 7,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT artist.name, COUNT(album.album_id) AS album_count FROM artist JOIN album ON artist.artist_id = album.artist_id GROUP BY artist.artist_id, artist.name HAVING COUNT(album.album_id) >= 5",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 7,
+          "actual_row_count": 7,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q13": {
+      "id": "q13",
+      "difficulty": "medium",
+      "question": "How many tracks are in each genre? Return genre name and track count.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT t1.name, COUNT(t2.track_id) FROM genre t1 LEFT JOIN track t2 ON t1.genre_id = t2.genre_id GROUP BY t1.genre_id, t1.name",
+          "tables_used": [
+            "genre",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 25,
+          "actual_row_count": 25,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT g.name, COUNT(t.track_id) FROM genre g LEFT JOIN track t ON g.genre_id = t.genre_id GROUP BY g.genre_id, g.name",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 25,
+          "actual_row_count": 25,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q14": {
+      "id": "q14",
+      "difficulty": "medium",
+      "question": "How many tracks use each media type? Return media type name and track count.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT mt.name, COUNT(t.track_id) FROM media_type mt LEFT JOIN track t ON mt.media_type_id = t.media_type_id GROUP BY mt.media_type_id, mt.name",
+          "tables_used": [
+            "media_type",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT mt.name, COUNT(t.track_id) FROM media_type mt LEFT JOIN track t ON mt.media_type_id = t.media_type_id GROUP BY mt.media_type_id, mt.name",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q15": {
+      "id": "q15",
+      "difficulty": "medium",
+      "question": "Who are the top 3 customers by total invoice spending? Return first_name, last_name, and total spending, ordered highest first.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT c.first_name, c.last_name, SUM(i.total) AS total_spending FROM customer c JOIN invoice i ON c.customer_id = i.customer_id GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY total_spending DESC LIMIT 3",
+          "tables_used": [
+            "customer",
+            "invoice"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 3,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT c.first_name, c.last_name, SUM(i.total) AS total_spending\nFROM customer c\nJOIN invoice i ON c.customer_id = i.customer_id\nGROUP BY c.customer_id, c.first_name, c.last_name\nORDER BY total_spending DESC\nLIMIT 3",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 3,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q16": {
+      "id": "q16",
+      "difficulty": "medium",
+      "question": "How many customers does each support rep assist? Return employee first_name, last_name, and customer count.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "failed",
+          "sql": "SELECT e.first_name, e.last_name, COUNT(c.customer_id) AS customer_count\nFROM employee e\nLEFT JOIN customer c ON e.employee_id = c.support_rep_id\nGROUP BY e.employee_id, e.first_name, e.last_name",
+          "tables_used": [
+            "customer",
+            "employee"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 8,
+          "error": "Result values did not match reference SQL output.",
+          "expected_sample": [
+            [
+              "Margaret",
+              "Park",
+              20
+            ],
+            [
+              "Jane",
+              "Peacock",
+              21
+            ],
+            [
+              "Steve",
+              "Johnson",
+              18
+            ]
+          ],
+          "actual_sample": [
+            [
+              "Margaret",
+              "Park",
+              20
+            ],
+            [
+              "Michael",
+              "Mitchell",
+              0
+            ],
+            [
+              "Nancy",
+              "Edwards",
+              0
+            ]
+          ]
+        },
+        "full": {
+          "status": "failed",
+          "sql": "SELECT e.first_name, e.last_name, COUNT(c.customer_id) AS customer_count\nFROM employee e\nLEFT JOIN customer c ON e.employee_id = c.support_rep_id\nGROUP BY e.employee_id, e.first_name, e.last_name",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 8,
+          "error": "Result values did not match reference SQL output.",
+          "expected_sample": [
+            [
+              "Margaret",
+              "Park",
+              20
+            ],
+            [
+              "Jane",
+              "Peacock",
+              21
+            ],
+            [
+              "Steve",
+              "Johnson",
+              18
+            ]
+          ],
+          "actual_sample": [
+            [
+              "Margaret",
+              "Park",
+              20
+            ],
+            [
+              "Michael",
+              "Mitchell",
+              0
+            ],
+            [
+              "Nancy",
+              "Edwards",
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "q17": {
+      "id": "q17",
+      "difficulty": "medium",
+      "question": "Which tracks generated strictly more than $2.00 in total revenue from invoice lines? Return track name and total revenue.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT t.name, SUM(il.unit_price * il.quantity) AS total_revenue\nFROM track t\nJOIN invoice_line il ON t.track_id = il.track_id\nGROUP BY t.track_id, t.name\nHAVING SUM(il.unit_price * il.quantity) > 2.00;",
+          "tables_used": [
+            "invoice",
+            "invoice_line",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 8,
+          "actual_row_count": 8,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT t.name, SUM(il.unit_price * il.quantity) AS total_revenue\nFROM track t\nJOIN invoice_line il ON t.track_id = il.track_id\nGROUP BY t.track_id, t.name\nHAVING SUM(il.unit_price * il.quantity) > 2.00",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 8,
+          "actual_row_count": 8,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q18": {
+      "id": "q18",
+      "difficulty": "medium",
+      "question": "How many tracks are in each playlist, including empty playlists? Return playlist_id, playlist name, and track count.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT p.playlist_id, p.name, COUNT(pt.track_id) AS track_count\nFROM playlist p\nLEFT JOIN playlist_track pt ON p.playlist_id = pt.playlist_id\nGROUP BY p.playlist_id, p.name\nORDER BY p.playlist_id;",
+          "tables_used": [
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 18,
+          "actual_row_count": 18,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT p.playlist_id, p.name, COUNT(pt.track_id) AS track_count\nFROM playlist p\nLEFT JOIN playlist_track pt ON p.playlist_id = pt.playlist_id\nGROUP BY p.playlist_id, p.name\nORDER BY p.playlist_id;",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 18,
+          "actual_row_count": 18,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q19": {
+      "id": "q19",
+      "difficulty": "medium",
+      "question": "List all album titles by the artist 'AC/DC'.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "failed",
+          "sql": null,
+          "error": "LLM generation failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT t1.title FROM album AS t1 JOIN artist AS t2 ON t1.artist_id = t2.artist_id WHERE t2.name = 'AC/DC'",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 2,
+          "actual_row_count": 2,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q20": {
+      "id": "q20",
+      "difficulty": "medium",
+      "question": "What is the total invoice revenue for each year? Return year as an integer and total revenue, ordered by year ascending.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT EXTRACT(YEAR FROM invoice_date)::integer AS year, SUM(total) AS total_revenue FROM invoice GROUP BY year ORDER BY year ASC",
+          "tables_used": [
+            "invoice"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT EXTRACT(YEAR FROM invoice_date)::integer AS year, SUM(total) AS total_revenue FROM invoice GROUP BY year ORDER BY year ASC",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q21": {
+      "id": "q21",
+      "difficulty": "multi_join",
+      "question": "What are the top 5 genres by total track sales revenue? Return genre name and revenue, ordered highest first.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT g.name AS genre_name, SUM(il.unit_price * il.quantity) AS revenue\nFROM genre g\nJOIN track t ON g.genre_id = t.genre_id\nJOIN invoice_line il ON t.track_id = il.track_id\nGROUP BY g.genre_id, g.name\nORDER BY revenue DESC\nLIMIT 5;",
+          "tables_used": [
+            "genre",
+            "invoice_line",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT g.name AS genre_name, SUM(il.unit_price * il.quantity) AS revenue\nFROM genre g\nJOIN track t ON g.genre_id = t.genre_id\nJOIN invoice_line il ON t.track_id = il.track_id\nGROUP BY g.genre_id, g.name\nORDER BY revenue DESC\nLIMIT 5;",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q22": {
+      "id": "q22",
+      "difficulty": "multi_join",
+      "question": "Who are the top 5 artists by total track sales revenue? Return artist name and revenue, ordered highest first.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT ar.name AS artist_name, SUM(il.unit_price * il.quantity) AS revenue\nFROM artist ar\nJOIN album al ON ar.artist_id = al.artist_id\nJOIN track t ON al.album_id = t.album_id\nJOIN invoice_line il ON t.track_id = il.track_id\nGROUP BY ar.artist_id, ar.name\nORDER BY revenue DESC\nLIMIT 5;",
+          "tables_used": [
+            "album",
+            "artist",
+            "invoice_line",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT ar.name, SUM(il.unit_price * il.quantity) AS revenue\nFROM artist ar\nJOIN album al ON ar.artist_id = al.artist_id\nJOIN track t ON al.album_id = t.album_id\nJOIN invoice_line il ON t.track_id = il.track_id\nGROUP BY ar.artist_id, ar.name\nORDER BY revenue DESC\nLIMIT 5;",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q23": {
+      "id": "q23",
+      "difficulty": "multi_join",
+      "question": "How much total invoice revenue did each sales support employee generate through their customers? Return employee first_name, last_name, and total revenue.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT e.first_name, e.last_name, SUM(i.total) AS total_revenue\nFROM employee e\nJOIN customer c ON e.employee_id = c.support_rep_id\nJOIN invoice i ON c.customer_id = i.customer_id\nGROUP BY e.employee_id, e.first_name, e.last_name;",
+          "tables_used": [
+            "customer",
+            "employee",
+            "invoice"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 3,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT e.first_name, e.last_name, SUM(i.total) AS total_revenue\nFROM employee e\nJOIN customer c ON e.employee_id = c.support_rep_id\nJOIN invoice i ON c.customer_id = i.customer_id\nGROUP BY e.employee_id, e.first_name, e.last_name",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 3,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q24": {
+      "id": "q24",
+      "difficulty": "multi_join",
+      "question": "Which artists have tracks in the 'Jazz' genre? Return distinct artist names.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT DISTINCT ar.name\nFROM artist ar\nJOIN album al ON ar.artist_id = al.artist_id\nJOIN track t ON al.album_id = t.album_id\nJOIN genre g ON t.genre_id = g.genre_id\nWHERE g.name = 'Jazz'",
+          "tables_used": [
+            "album",
+            "artist",
+            "genre",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 10,
+          "actual_row_count": 10,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT DISTINCT ar.name \nFROM artist ar \nJOIN album al ON ar.artist_id = al.artist_id \nJOIN track t ON al.album_id = t.album_id \nJOIN genre g ON t.genre_id = g.genre_id \nWHERE g.name = 'Jazz'",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 10,
+          "actual_row_count": 10,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q25": {
+      "id": "q25",
+      "difficulty": "multi_join",
+      "question": "What are the top 3 albums by total revenue? Return album title and revenue, ordered highest first.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT a.title, SUM(il.unit_price * il.quantity) AS revenue\nFROM album a\nJOIN track t ON a.album_id = t.album_id\nJOIN invoice_line il ON t.track_id = il.track_id\nGROUP BY a.album_id, a.title\nORDER BY revenue DESC\nLIMIT 3;",
+          "tables_used": [
+            "album",
+            "invoice_line",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 3,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT al.title AS title, SUM(il.unit_price * il.quantity) AS revenue FROM album al JOIN track t ON al.album_id = t.album_id JOIN invoice_line il ON t.track_id = il.track_id GROUP BY al.album_id, al.title ORDER BY revenue DESC LIMIT 3;",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 3,
+          "actual_row_count": 3,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q26": {
+      "id": "q26",
+      "difficulty": "multi_join",
+      "question": "How many distinct tracks in the 'Rock' genre appear in the playlist named 'Grunge'?",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT count(DISTINCT t.track_id) FROM track t JOIN genre g ON t.genre_id = g.genre_id JOIN playlist_track pt ON t.track_id = pt.track_id JOIN playlist p ON pt.playlist_id = p.playlist_id WHERE g.name = 'Rock' AND p.name = 'Grunge'",
+          "tables_used": [
+            "genre",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT count(DISTINCT t.track_id) FROM track t JOIN genre g ON t.genre_id = g.genre_id JOIN playlist_track pt ON t.track_id = pt.track_id JOIN playlist p ON pt.playlist_id = p.playlist_id WHERE g.name = 'Rock' AND p.name = 'Grunge'",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q27": {
+      "id": "q27",
+      "difficulty": "multi_join",
+      "question": "List the distinct genre names purchased by the customer whose email is 'ftremblay@gmail.com'.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT DISTINCT g.name\nFROM genre g\nJOIN track t ON g.genre_id = t.genre_id\nJOIN invoice_line il ON t.track_id = il.track_id\nJOIN invoice i ON il.invoice_id = i.invoice_id\nJOIN customer c ON i.customer_id = c.customer_id\nWHERE c.email = 'ftremblay@gmail.com'",
+          "tables_used": [
+            "customer",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 10,
+          "actual_row_count": 10,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT DISTINCT g.name \nFROM genre g \nJOIN track t ON g.genre_id = t.genre_id \nJOIN invoice_line il ON t.track_id = il.track_id \nJOIN invoice i ON il.invoice_id = i.invoice_id \nJOIN customer c ON i.customer_id = c.customer_id \nWHERE c.email = 'ftremblay@gmail.com'",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 10,
+          "actual_row_count": 10,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q28": {
+      "id": "q28",
+      "difficulty": "multi_join",
+      "question": "How many artists have never had any track purchased in an invoice line? Return the count.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT COUNT(*) FROM artist WHERE artist_id NOT IN (SELECT DISTINCT al.artist_id FROM album al JOIN track t ON al.album_id = t.album_id JOIN invoice_line il ON t.track_id = il.track_id)",
+          "tables_used": [
+            "album",
+            "artist",
+            "invoice",
+            "invoice_line",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT count(*) FROM artist WHERE artist_id NOT IN (SELECT DISTINCT album.artist_id FROM album JOIN track ON album.album_id = track.album_id JOIN invoice_line ON track.track_id = invoice_line.track_id)",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 1,
+          "actual_row_count": 1,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q29": {
+      "id": "q29",
+      "difficulty": "multi_join",
+      "question": "What are the 5 media types ordered by total track sales revenue from highest to lowest? Return media type name and revenue.",
+      "ordered": true,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT mt.name, SUM(il.unit_price * il.quantity) AS revenue FROM media_type mt JOIN track t ON mt.media_type_id = t.media_type_id JOIN invoice_line il ON t.track_id = il.track_id GROUP BY mt.media_type_id, mt.name ORDER BY revenue DESC LIMIT 5",
+          "tables_used": [
+            "invoice_line",
+            "media_type",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT m.name AS media_type_name, SUM(il.unit_price * il.quantity) AS revenue\nFROM media_type m\nJOIN track t ON m.media_type_id = t.media_type_id\nJOIN invoice_line il ON t.track_id = il.track_id\nGROUP BY m.media_type_id, m.name\nORDER BY revenue DESC\nLIMIT 5;",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 5,
+          "actual_row_count": 5,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    },
+    "q30": {
+      "id": "q30",
+      "difficulty": "multi_join",
+      "question": "Which customers bought tracks by the artist 'Queen'? Return distinct customer first_name and last_name.",
+      "ordered": false,
+      "modes": {
+        "retrieved": {
+          "status": "passed",
+          "sql": "SELECT DISTINCT c.first_name, c.last_name\nFROM customer c\nJOIN invoice i ON c.customer_id = i.customer_id\nJOIN invoice_line il ON i.invoice_id = il.invoice_id\nJOIN track t ON il.track_id = t.track_id\nJOIN album al ON t.album_id = al.album_id\nJOIN artist ar ON al.artist_id = ar.artist_id\nWHERE ar.name = 'Queen'",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "invoice",
+            "invoice_line",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 15,
+          "actual_row_count": 15,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        },
+        "full": {
+          "status": "passed",
+          "sql": "SELECT DISTINCT c.first_name, c.last_name\nFROM customer c\nJOIN invoice i ON c.customer_id = i.customer_id\nJOIN invoice_line il ON i.invoice_id = il.invoice_id\nJOIN track t ON il.track_id = t.track_id\nJOIN album al ON t.album_id = al.album_id\nJOIN artist ar ON al.artist_id = ar.artist_id\nWHERE ar.name = 'Queen'",
+          "tables_used": [
+            "album",
+            "artist",
+            "customer",
+            "employee",
+            "genre",
+            "invoice",
+            "invoice_line",
+            "media_type",
+            "playlist",
+            "playlist_track",
+            "track"
+          ],
+          "retried": false,
+          "truncated": false,
+          "expected_row_count": 15,
+          "actual_row_count": 15,
+          "error": null,
+          "expected_sample": null,
+          "actual_sample": null
+        }
+      }
+    }
+  }
+}
